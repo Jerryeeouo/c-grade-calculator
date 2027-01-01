@@ -18,7 +18,13 @@ void grade(int score){
 int main(void){
 	int score;
 	printf("請輸入分數:");
-	scanf("%d",&score);
+	do{
+		scanf("%d",&score);
+		if (score<0 || score>100){
+			printf("分數必須介於 0 到 100，請重新輸入：");
+		}
+	}while(score<0 || score>100);
 	grade(score);
+	
 	return 0;
 } 
